@@ -3,9 +3,14 @@ set -euo pipefail
 IFS=$'\n\t'
 set -vx
 
-rvm install ruby-$(cat .ruby-version)
-gem install bundler -v 2.2.18
-bundle install
+if ! command -v mise >/dev/null 2>&1; then
+  echo "mise is required; install it from https://mise.jdx.dev/getting-started.html" >&2
+  exit 1
+fi
+
+mise install
+mise exec -- gem install bundler -v 2.4.22 --no-document
+mise exec -- bundle _2.4.22_ install
 
 
 # Qlty CLI tool. Ref: https://docs.qlty.sh/cli/quickstart

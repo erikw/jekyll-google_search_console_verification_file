@@ -10,7 +10,7 @@ inherit_mode:
     - Exclude  # Merge my AllCops.Excllude with default exludes from https://github.com/rubocop/rubocop/blob/master/config/default.yml
 
 AllCops:
-  TargetRubyVersion: 3.0
+  TargetRubyVersion: 2.7
   Include:
   - lib/**/*.rb
   - spec/**/*.rb

@@ -81,8 +81,9 @@ Note that if you do place a verification file in the root of the source tree, th
 The structure of this plugin was inspired by [https://ayastreb.me/writing-a-jekyll-plugin/](https://ayastreb.me/writing-a-jekyll-plugin/), the plugin jekyll-sitemap, and the [Bundler Gem tutorial](https://bundler.io/guides/creating_gem.html).
 
 After checking out the repo;
-1. Install [RVM](https://rvm.io/rvm/install) and install a supported Ruby version (see .gemspec)
-1. run `scripts/setup` to install dependencies
+1. Install [mise](https://mise.jdx.dev/getting-started.html) and enable it in your shell.
+1. Run `mise install` to install the Ruby version from `.ruby-version`.
+1. Run `scripts/setup` to install dependencies.
 1. run `scripts/test` to run the tests
 1.  You can also run `scripts/console` for an interactive prompt that will allow you to experiment.
 
@@ -130,7 +131,7 @@ gem bump --version minor --tag --push --release --sign
 For `--version`, use `major|minor|patch` as needed.
 
 ## Multi-versions
-* For Ruby, just use RVM to switch between supported Ruby versions specified in `.gemspec`.
+* For Ruby, use mise to install and switch between supported Ruby versions specified in `.gemspec`.
 * To run with different jekyll versions, [Appraisal](https://github.com/thoughtbot/appraisal) is used with [`Appraisals`](Appraisals) to generate different [`gemfiles/`](gemfiles/)
    - To use a specific Gemfile, run like
       ```shell

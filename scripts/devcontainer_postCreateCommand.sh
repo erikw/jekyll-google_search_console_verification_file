@@ -5,4 +5,4 @@
 set -eux
 
 # For project.
-bundle install
+bash scripts/setup
